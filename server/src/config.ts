@@ -12,5 +12,12 @@ export const config = {
     .toLowerCase(),
   firebaseProjectId: (process.env.FIREBASE_PROJECT_ID || '').trim(),
   firebaseClientEmail: (process.env.FIREBASE_CLIENT_EMAIL || '').trim(),
-  firebasePrivateKey: (process.env.FIREBASE_PRIVATE_KEY || '').replace(/\\n/g, '\n')
+  firebasePrivateKey: (process.env.FIREBASE_PRIVATE_KEY || '').replace(/\\n/g, '\n'),
+  smtpHost: process.env.SMTP_HOST || '',
+  smtpPort: parseInt(process.env.SMTP_PORT || '587', 10),
+  smtpUser: process.env.SMTP_USER || '',
+  smtpPass: process.env.SMTP_PASS || '',
+  smtpFrom: process.env.SMTP_FROM || process.env.SMTP_USER || '',
+  resetTokenExpiryMinutes: parseInt(process.env.RESET_TOKEN_EXPIRY_MINUTES || '30', 10),
+  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:3000'
 };

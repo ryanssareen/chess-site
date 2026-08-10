@@ -324,6 +324,22 @@ export async function loginWithPhone(idToken: string) {
   return { ...res.data.user, token: res.data.token } satisfies AuthUser;
 }
 
+export async function requestPasswordReset(email: string) {
+  if (FRONTEND_ONLY) {
+    throw new Error('Password reset is not available in frontend-only mode');
+  }
+  const res = await api.post<{ message: string }>('/auth/forgot-password', { email });
+  return res.data.message;
+}
+
+export async function resetPassword(token: string, password: string) {
+  if (FRONTEND_ONLY) {
+    throw new Error('Password reset is not available in frontend-only mode');
+  }
+  const res = await api.post<{ token: string; user: Omit<AuthUser, 'token'> }>('/auth/reset-password', { token, password });
+  return { ...res.data.user, token: res.data.token } satisfies AuthUser;
+}
+
 export async function fetchMe() {
   if (FRONTEND_ONLY) {
     const stored = readJson<AuthUser>(AUTH_STORAGE_KEY);

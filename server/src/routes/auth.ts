@@ -2,6 +2,7 @@ import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
 import { z } from 'zod';
+import nodemailer from 'nodemailer';
 import { prisma } from '../db';
 import { config } from '../config';
 import { signAuthToken } from '../services/jwt';
@@ -238,6 +239,91 @@ router.post('/phone', async (req, res) => {
     }
     return res.status(401).json({ message: 'Invalid Firebase token' });
   }
+});
+
+const forgotPasswordSchema = z.object({
+  email: z.string().email()
+});
+
+const resetPasswordSchema = z.object({
+  token: z.string().min(1),
+  password: z.string().min(8).max(128)
+});
+
+function createMailTransport() {
+  if (!config.smtpHost || !config.smtpUser) {
+    throw new Error('SMTP is not configured');
+  }
+  return nodemailer.createTransport({
+    host: config.smtpHost,
+    port: config.smtpPort,
+    secure: config.smtpPort === 465,
+    auth: { user: config.smtpUser, pass: config.smtpPass }
+  });
+}
+
+router.post('/forgot-password', async (req, res) => {
+  const parsed = forgotPasswordSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ message: 'A valid email is required' });
+  }
+
+  const user = await prisma.user.findUnique({ where: { username: config.trainingUsername } });
+  if (!user || !user.email || user.email.toLowerCase() !== parsed.data.email.toLowerCase()) {
+    return res.json({ message: 'If that email matches, a reset link has been sent.' });
+  }
+
+  const resetToken = crypto.randomBytes(32).toString('hex');
+  const resetTokenExpiry = new Date(Date.now() + config.resetTokenExpiryMinutes * 60 * 1000);
+
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { resetToken, resetTokenExpiry }
+  });
+
+  const resetUrl = `${config.frontendUrl}/auth?reset=${resetToken}`;
+
+  try {
+    const transport = createMailTransport();
+    await transport.sendMail({
+      from: config.smtpFrom,
+      to: user.email,
+      subject: 'Password reset — Chess Training',
+      text: `Reset your password by visiting:\n\n${resetUrl}\n\nThis link expires in ${config.resetTokenExpiryMinutes} minutes.\n\nIf you didn't request this, ignore this email.`,
+      html: `<p>Reset your password by clicking the link below:</p><p><a href="${resetUrl}">Reset password</a></p><p>This link expires in ${config.resetTokenExpiryMinutes} minutes.</p><p>If you didn't request this, ignore this email.</p>`
+    });
+  } catch (err) {
+    console.error('Failed to send reset email:', err);
+    return res.status(500).json({ message: 'Failed to send reset email. Check SMTP configuration.' });
+  }
+
+  return res.json({ message: 'If that email matches, a reset link has been sent.' });
+});
+
+router.post('/reset-password', async (req, res) => {
+  const parsed = resetPasswordSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ message: 'Token and a new password (min 8 chars) are required' });
+  }
+
+  const user = await prisma.user.findUnique({ where: { resetToken: parsed.data.token } });
+  if (!user || !user.resetTokenExpiry || user.resetTokenExpiry < new Date()) {
+    return res.status(400).json({ message: 'Invalid or expired reset token' });
+  }
+
+  const passwordHash = await bcrypt.hash(parsed.data.password, 10);
+  const updated = await prisma.user.update({
+    where: { id: user.id },
+    data: {
+      password: passwordHash,
+      provider: hasProvider(user.provider, 'local') ? user.provider : mergeProvider(user.provider, 'local'),
+      resetToken: null,
+      resetTokenExpiry: null
+    }
+  });
+
+  const token = signAuthToken(updated.id);
+  return res.json({ token, user: authPayload(updated) });
 });
 
 router.get('/me', requireTrainingUser, async (req: AuthedRequest, res) => {

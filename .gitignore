@@ -2,6 +2,8 @@ node_modules
 .next
 .DS_Store
 .env
+.env.*
+.env.local
 frontend/.next
 server/dist
 prisma/dev.db

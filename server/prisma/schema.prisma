@@ -13,8 +13,10 @@ model User {
   email     String?  @unique
   password  String
   provider  String   @default("local")
-  googleId  String?  @unique
-  rating    Int      @default(1500)
+  googleId         String?  @unique
+  rating           Int      @default(1500)
+  resetToken       String?  @unique
+  resetTokenExpiry DateTime?
   createdAt DateTime @default(now())
   gamesWhite Game[]  @relation("white")
   gamesBlack Game[]  @relation("black")
