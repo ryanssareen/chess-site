@@ -1,0 +1,6 @@
+{
+  "name": "chess-site",
+  "version": "0.1.0",
+  "main": "components/ds-index.js",
+  "types": "components/ds-index.d.ts"
+}

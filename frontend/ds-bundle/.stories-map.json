@@ -1,0 +1,49 @@
+{
+  "global": "ChessSite",
+  "pkg": "chess-site",
+  "pkgDir": "/Users/ryan/Desktop/chess-site/frontend/ds-lib",
+  "extraEntries": [],
+  "exported": [
+    "EvalBar",
+    "GameHeader",
+    "MoveList",
+    "TimerBar"
+  ],
+  "storybookStatic": null,
+  "keyRecipe": 7,
+  "cfgSliceGlobal": "a139d95ad8ab0a8ba08b44a258c54602e36090304087f48fe923c61aa5a8ae08",
+  "components": [
+    {
+      "name": "EvalBar",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "5b0dbcf310b708b5",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "GameHeader",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "5974d60841e3f9f3",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "MoveList",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "1c372d0c8b2e8c02",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "TimerBar",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "9b8815c464f397d6",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    }
+  ]
+}

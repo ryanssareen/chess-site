@@ -1,0 +1,18 @@
+{
+  "pkg": "chess-site",
+  "globalName": "ChessSite",
+  "shape": "package",
+  "buildCmd": "bash .design-sync/build-ds.sh",
+  "cssEntry": "ds.css",
+  "tsconfig": "../tsconfig.json",
+  "readmeHeader": ".design-sync/conventions.md",
+  "overrides": {
+    "GameHeader": {
+      "cardMode": "column"
+    },
+    "TimerBar": {
+      "cardMode": "column"
+    }
+  },
+  "projectId": "d53bb04f-8935-45bb-b6dc-1b7dc04ca7fb"
+}

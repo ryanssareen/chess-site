@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark canvas mirrored from app/globals.css — these components use light text
+   and translucent surfaces and must sit on the dark navy app background. */
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  background: radial-gradient(
+      circle at 20% 20%,
+      rgba(79, 70, 229, 0.05),
+      transparent 35%
+    ),
+    radial-gradient(circle at 80% 0%, rgba(16, 185, 129, 0.08), transparent 25%),
+    #0f172a;
+  color: #e5e7eb;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* board-shadow utility used by ChessBoard-style surfaces (kept for parity). */
+.board-shadow {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}

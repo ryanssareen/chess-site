@@ -1,0 +1,30 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "emitDeclarationOnly": false,
+    "noEmit": false,
+    "noEmitOnError": false,
+    "outDir": "../ds-lib",
+    "rootDir": "..",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "target": "es2020",
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "strict": false,
+    "incremental": false,
+    "composite": false,
+    "allowJs": false,
+    "plugins": []
+  },
+  "include": [
+    "../components/ds-index.ts",
+    "../components/EvalBar.tsx",
+    "../components/GameHeader.tsx",
+    "../components/MoveList.tsx",
+    "../components/TimerBar.tsx",
+    "../types/index.ts"
+  ],
+  "exclude": ["../node_modules"]
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "sheet": 1,
+    "components": [
+      "EvalBar",
+      "GameHeader",
+      "MoveList",
+      "TimerBar"
+    ]
+  }
+]
